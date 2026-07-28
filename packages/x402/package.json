@@ -1,0 +1,41 @@
+{
+  "name": "@gitbank/x402",
+  "version": "0.1.0",
+  "description": "Standalone TypeScript client for paying x402 v2 APIs from a smart contract vault. EIP-3009 signed USDC on Base.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "x402",
+    "base",
+    "evm",
+    "usdc",
+    "eip-3009",
+    "web3",
+    "payments"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gitbankio/x402"
+  }
+}

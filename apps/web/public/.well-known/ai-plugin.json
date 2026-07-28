@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Gitbank",
+  "name_for_model": "gitbank",
+  "description_for_human": "Web3 vault management for GitHub teams. Check vault balances, gitStock positions, and trigger DeFi operations — all authorized via GitHub identity.",
+  "description_for_model": "Gitbank is a soul-bound crypto vault on Base L2, one per GitHub user. Use this plugin to: read vault balances (WETH/USDC), view transaction history, check project budgets and bounties, view gitStock (Ondo Finance tokenized stock) positions, get live stock prices from Pyth oracle, and request write operations. Write operations (deposit, withdraw, swap, transfer, buy/sell stock, assign bounty) return a confirm_code — the user must post '@gitbankbot confirm <code>' in any GitHub Issue to authorize. Identity is verified on-chain at confirmation: only the GitHub account that owns the vault can confirm its own commands. Never fabricate confirm codes or transaction hashes. Only present data explicitly returned by tool calls.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://gitbank.io/api/openapi-gpt.json"
+  },
+  "logo_url": "https://gitbank.io/logo.png",
+  "contact_email": "team@gitbank.io",
+  "legal_info_url": "https://gitbank.io/terms"
+}

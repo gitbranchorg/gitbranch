@@ -1,0 +1,34 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./lib/db"
+    },
+    {
+      "path": "./lib/mcp"
+    },
+    {
+      "path": "./lib/api-client-react"
+    },
+    {
+      "path": "./lib/api-zod"
+    },
+    {
+      "path": "./lib/rwa"
+    },
+    {
+      "path": "./lib/solana-relayer"
+    },
+    {
+      "path": "./lib/jupiter"
+    },
+    {
+      "path": "./lib/simpleswap"
+    },
+    {
+      "path": "./lib/cctp"
+    }
+  ]
+}

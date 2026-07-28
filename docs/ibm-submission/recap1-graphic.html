@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=2800">
+<title>Gitbank — What We Built</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f8f9fc;
+    color: #111;
+    width: 2800px;
+    min-height: 1575px;
+    padding: 80px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    margin-bottom: 56px;
+  }
+  .eyebrow {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+  .subtitle {
+    font-size: 22px;
+    color: #6b7280;
+    font-weight: 400;
+  }
+
+  /* ── THREE COLUMN LAYOUT ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 0.9fr;
+    gap: 32px;
+    flex: 1;
+    align-items: start;
+  }
+
+  /* ── SHARED ── */
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1.5px;
+    background: #e5e7eb;
+  }
+  .card {
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 36px;
+    height: 100%;
+  }
+
+  /* ── SECTION 1: Delivered ── */
+  .delivered-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .delivered-item {
+    background: #f8f9fc;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .delivered-item svg { margin-bottom: 14px; display: block; }
+  .badge-live {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: #d1fae5;
+    color: #065f46;
+    margin-bottom: 12px;
+  }
+  .item-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+  .item-desc {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.55;
+  }
+
+  /* ── SECTION 2: Holder Flow ── */
+  .earn-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Fee sources grid */
+  .fee-sources {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .fee-source {
+    background: #f8f9fc;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fee-source-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .fee-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .fee-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .fee-rate {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .fee-desc {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.45;
+  }
+
+  /* Converge arrow */
+  .converge-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 4px 0;
+    color: #9ca3af;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* Treasury node */
+  .treasury-node {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 2px solid #fde68a;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 14px;
+  }
+  .treasury-icon {
+    width: 52px;
+    height: 52px;
+    background: #fff;
+    border-radius: 14px;
+    border: 1.5px solid #fde68a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .treasury-text {}
+  .treasury-label {
+    font-size: 17px;
+    font-weight: 800;
+    color: #92400e;
+    margin-bottom: 3px;
+  }
+  .treasury-sub {
+    font-size: 12px;
+    color: #a16207;
+    line-height: 1.45;
+  }
+
+  /* Down arrow */
+  .down-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 0 10px;
+    color: #9ca3af;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* Holders + flywheel */
+  .bottom-nodes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bottom-node {
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .bottom-node-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .bottom-node-label {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .bottom-node-sub {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.45;
+  }
+
+  /* ── SECTION 3: Roadmap ── */
+  .phase-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1.5px solid #f1f5f9;
+  }
+  .phase-row:last-child { border-bottom: none; }
+  .phase-dot-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 36px;
+  }
+  .phase-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    flex-shrink: 0;
+    border: 2px solid;
+  }
+  .phase-line {
+    width: 2px;
+    height: 100%;
+    min-height: 24px;
+    background: #e5e7eb;
+    margin: 6px 0 0;
+  }
+  .phase-content { flex: 1; min-width: 0; }
+  .phase-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .phase-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }
+  .phase-desc {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .pill {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1.5px solid;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #9ca3af;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Gitbank</div>
+  <h1>What We Built. What Comes Next.</h1>
+  <p class="subtitle">Everything shipped, how holders earn, and the five phases ahead.</p>
+</div>
+
+<div class="main-grid">
+
+  <!-- ── COL 1: DELIVERED ── -->
+  <div>
+    <div class="section-title">What we have shipped</div>
+    <div class="card" style="padding:28px;">
+      <div class="delivered-grid">
+
+        <div class="delivered-item">
+          <span class="badge-live">Live on Base Mainnet</span>
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect x="4" y="7" width="36" height="30" rx="7" stroke="#3b82f6" stroke-width="2" fill="#eff6ff"/>
+            <path d="M12 20h20M12 27h13" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="22" cy="14" r="3.5" fill="#3b82f6"/>
+          </svg>
+          <div class="item-title">GitVault</div>
+          <div class="item-desc">Soul-bound vault per GitHub user. Non-custodial. Gitbank cannot touch your funds.</div>
+        </div>
+
+        <div class="delivered-item">
+          <span class="badge-live">Live</span>
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="14" r="7" stroke="#7c3aed" stroke-width="2" fill="#f5f3ff"/>
+            <path d="M10 38c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+            <rect x="28" y="24" width="13" height="10" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+            <path d="M30 28.5h9M30 31.5h6" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div class="item-title">GitHub Bot</div>
+          <div class="item-desc">Deposit, withdraw, swap, bounty, launch via @gitbankbot in issue comments.</div>
+        </div>
+
+        <div class="delivered-item">
+          <span class="badge-live">Live</span>
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect x="4" y="12" width="36" height="24" rx="6" stroke="#0ea5e9" stroke-width="2" fill="#f0f9ff"/>
+            <path d="M11 22l5 5-5 5M21 30h10" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="34" cy="9" r="4.5" fill="#0ea5e9"/>
+            <path d="M32.5 9l1.2 1.2 2.4-2.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="item-title">MCP Server</div>
+          <div class="item-desc">AI agents read vault state via one URL. No API key. No auth.</div>
+        </div>
+
+        <div class="delivered-item">
+          <span class="badge-live">Live</span>
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="16" stroke="#10b981" stroke-width="2" fill="#ecfdf5"/>
+            <path d="M14 22.5l6 6 10-11" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="item-title">OpenHack Proof</div>
+          <div class="item-desc">Published private key of a live vault. Never drained. Soul-bound holds.</div>
+        </div>
+
+        <div class="delivered-item">
+          <span class="badge-live">Live</span>
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect x="5" y="5" width="34" height="34" rx="7" stroke="#f59e0b" stroke-width="2" fill="#fffbeb"/>
+            <path d="M11 33L17 11l7 13 5-8 5 17" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="item-title">Gitbank X</div>
+          <div class="item-desc">Same GitVault triggered from X mentions. Same pipeline, second platform.</div>
+        </div>
+
+        <div class="delivered-item">
+          <span class="badge-live">Live</span>
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <path d="M22 4l16 9v18l-16 9L6 31V13L22 4z" stroke="#8b5cf6" stroke-width="2" fill="#f5f3ff"/>
+            <path d="M22 4v36M6 13l16 9 16-9" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="item-title">Clanker Launchpad</div>
+          <div class="item-desc">Launch a token on Base via one bot comment. Creator is your vault address.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COL 2: HOW HOLDERS EARN ── -->
+  <div>
+    <div class="section-title">How holders earn</div>
+    <div class="card">
+      <div class="earn-col">
+
+        <!-- 4 Fee Sources -->
+        <div class="fee-sources">
+
+          <div class="fee-source">
+            <div class="fee-source-top">
+              <div class="fee-icon" style="background:#f5f3ff;">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <path d="M11 2l7 4v8l-7 4-7-4V6L11 2z" stroke="#7c3aed" stroke-width="1.6" fill="#ede9fe"/>
+                  <path d="M11 2v14M4 6l7 4 7-4" stroke="#7c3aed" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="fee-name">Clanker Launchpad</div>
+                <span class="fee-rate" style="background:#f5f3ff; color:#7c3aed;">1% of supply</span>
+              </div>
+            </div>
+            <div class="fee-desc">Every token launched via @gitbankbot must buy 1% of total supply. That purchase goes to treasury.</div>
+          </div>
+
+          <div class="fee-source">
+            <div class="fee-source-top">
+              <div class="fee-icon" style="background:#ecfdf5;">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <path d="M5 14c0-2.5 2-4.5 4.5-4.5S14 11.5 14 14" stroke="#10b981" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M17 8c0-2.5-2-4.5-4.5-4.5S8 5.5 8 8" stroke="#10b981" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M3 17l4-1.5M15 6.5l4-1.5" stroke="#10b981" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="fee-name">gitSwap</div>
+                <span class="fee-rate" style="background:#ecfdf5; color:#059669;">0.3% per swap</span>
+              </div>
+            </div>
+            <div class="fee-desc">Every USDC/WETH swap inside a GitVault pays 30bps protocol fee collected by the deployer.</div>
+          </div>
+
+          <div class="fee-source">
+            <div class="fee-source-top">
+              <div class="fee-icon" style="background:#eff6ff;">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <rect x="2" y="6" width="18" height="13" rx="3" stroke="#3b82f6" stroke-width="1.6" fill="#dbeafe"/>
+                  <path d="M6 10h10M6 13h7" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round"/>
+                  <circle cx="17" cy="4" r="2.5" fill="#3b82f6"/>
+                </svg>
+              </div>
+              <div>
+                <div class="fee-name">GitVault Transactions</div>
+                <span class="fee-rate" style="background:#eff6ff; color:#3b82f6;">per tx fee</span>
+              </div>
+            </div>
+            <div class="fee-desc">Deposits, withdrawals, and bounty payouts each pay a minimum protocol fee to the feeCollector.</div>
+          </div>
+
+          <div class="fee-source">
+            <div class="fee-source-top">
+              <div class="fee-icon" style="background:#fff1f2;">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <circle cx="11" cy="9" r="4" stroke="#e11d48" stroke-width="1.6" fill="#fecdd3"/>
+                  <path d="M4 19c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M16 5l1.5-1.5M17.5 8H20M16.5 10.5l1.5 1" stroke="#e11d48" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="fee-name">GitHub App Installs</div>
+                <span class="fee-rate" style="background:#fff1f2; color:#e11d48;">per install</span>
+              </div>
+            </div>
+            <div class="fee-desc">Teams installing the Gitbank bot generate activation revenue that flows into the protocol.</div>
+          </div>
+
+        </div>
+
+        <!-- Converge arrow -->
+        <div class="converge-row">
+          <svg width="320" height="32" viewBox="0 0 320 32" fill="none">
+            <path d="M40 6 L160 26 L280 6" stroke="#d1d5db" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M155 22l5 6 5-6" stroke="#d1d5db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="160" y="16" text-anchor="middle" font-size="13" fill="#9ca3af" font-family="-apple-system,sans-serif">all fees accumulate in treasury</text>
+          </svg>
+        </div>
+
+        <!-- Treasury -->
+        <div class="treasury-node">
+          <div class="treasury-icon">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+              <circle cx="15" cy="15" r="11" stroke="#f59e0b" stroke-width="2" fill="#fef3c7"/>
+              <path d="M15 8v2.5M15 19.5V22M8 15h2.5M19.5 15H22" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="15" cy="15" r="3.5" stroke="#f59e0b" stroke-width="1.8"/>
+              <circle cx="15" cy="15" r="1.2" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div class="treasury-text">
+            <div class="treasury-label">Gitbank Treasury</div>
+            <div class="treasury-sub">On-chain. Public. Immutable. Accumulates all protocol fees across every action on every platform.</div>
+          </div>
+        </div>
+
+        <!-- Down arrow to holders -->
+        <div class="down-arrow">
+          <svg width="20" height="28" viewBox="0 0 20 28" fill="none">
+            <path d="M10 2v18M5 15l5 7 5-7" stroke="#9ca3af" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>distributes every 7 days by stake weight</span>
+        </div>
+
+        <!-- Holders + Flywheel -->
+        <div class="bottom-nodes">
+
+          <div class="bottom-node" style="background:#ecfdf5; border:1.5px solid #a7f3d0;">
+            <div class="bottom-node-icon" style="background:#fff;">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <circle cx="9" cy="10" r="4" stroke="#10b981" stroke-width="1.8"/>
+                <circle cx="17" cy="10" r="4" stroke="#10b981" stroke-width="1.8"/>
+                <path d="M3 22c0-3.314 2.686-6 6-6h8c3.314 0 6 2.686 6 6" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="bottom-node-label" style="color:#065f46;">GITBANK holders earn</div>
+              <div class="bottom-node-sub">Proportional to stake. More protocol activity = more yield. No lock period.</div>
+            </div>
+          </div>
+
+          <div class="bottom-node" style="background:#f5f3ff; border:1.5px solid #ddd6fe;">
+            <div class="bottom-node-icon" style="background:#fff;">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <path d="M13 4c5.523 0 10 4.477 10 10S18.523 24 13 24 3 19.523 3 14" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M3 8l-.4 6 6-.4" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="13" cy="14" r="3" fill="#ede9fe"/>
+                <path d="M13 11v3l2 1.5" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="bottom-node-label" style="color:#5b21b6;">Self-reinforcing flywheel</div>
+              <div class="bottom-node-sub">More launches and swaps = more fees = more yield = more demand for GITBANK = more activity.</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COL 3: ROADMAP ── -->
+  <div>
+    <div class="section-title">Roadmap — five phases</div>
+    <div class="card">
+
+      <div class="phase-row">
+        <div class="phase-dot-col">
+          <div class="phase-dot" style="background:#eff6ff; color:#3b82f6; border-color:#bfdbfe;">1</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-name" style="color:#3b82f6;">Phase 1</div>
+          <div class="phase-title">AI Agent Economy</div>
+          <div class="phase-desc">MCP write tools: deposit, swap, pay, transfer. Per-agent spending limits. x402 agent-to-agent payments. Claude, Cursor, Windsurf operate vaults natively.</div>
+          <div class="pills">
+            <span class="pill" style="background:#eff6ff; color:#3b82f6; border-color:#bfdbfe;">MCP write tools</span>
+            <span class="pill" style="background:#eff6ff; color:#3b82f6; border-color:#bfdbfe;">spending limits</span>
+            <span class="pill" style="background:#eff6ff; color:#3b82f6; border-color:#bfdbfe;">x402 marketplace</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-row">
+        <div class="phase-dot-col">
+          <div class="phase-dot" style="background:#f5f3ff; color:#7c3aed; border-color:#ddd6fe;">2</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-name" style="color:#7c3aed;">Phase 2</div>
+          <div class="phase-title">DeFi Layer and Yield</div>
+          <div class="phase-desc">Idle USDC auto-routes to Morpho or Aave. Payout auto-swaps to contributor preferred token. Opt-in LP positions via Aerodrome.</div>
+          <div class="pills">
+            <span class="pill" style="background:#f5f3ff; color:#7c3aed; border-color:#ddd6fe;">Morpho / Aave</span>
+            <span class="pill" style="background:#f5f3ff; color:#7c3aed; border-color:#ddd6fe;">auto-swap payout</span>
+            <span class="pill" style="background:#f5f3ff; color:#7c3aed; border-color:#ddd6fe;">Aerodrome LP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-row">
+        <div class="phase-dot-col">
+          <div class="phase-dot" style="background:#ecfdf5; color:#059669; border-color:#a7f3d0;">3</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-name" style="color:#059669;">Phase 3</div>
+          <div class="phase-title">Protocol and Ecosystem SDK</div>
+          <div class="phase-desc">@gitbank/sdk on npm. Webhook standard for vault events. Plugin spec for Linear, Jira, GitLab to trigger bounties from ticket status.</div>
+          <div class="pills">
+            <span class="pill" style="background:#ecfdf5; color:#059669; border-color:#a7f3d0;">npm SDK</span>
+            <span class="pill" style="background:#ecfdf5; color:#059669; border-color:#a7f3d0;">webhooks</span>
+            <span class="pill" style="background:#ecfdf5; color:#059669; border-color:#a7f3d0;">Linear / Jira plugins</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-row">
+        <div class="phase-dot-col">
+          <div class="phase-dot" style="background:#fffbeb; color:#d97706; border-color:#fde68a;">4</div>
+          <div class="phase-line"></div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-name" style="color:#d97706;">Phase 4</div>
+          <div class="phase-title">Gitbank Token Economy</div>
+          <div class="phase-desc">Paid launchpad: creators buy 1% of supply, sent to treasury. Treasury distributes to GITBANK holders every 7 days by stake weight.</div>
+          <div class="pills">
+            <span class="pill" style="background:#fffbeb; color:#d97706; border-color:#fde68a;">paid launchpad</span>
+            <span class="pill" style="background:#fffbeb; color:#d97706; border-color:#fde68a;">7-day distribution</span>
+            <span class="pill" style="background:#fffbeb; color:#d97706; border-color:#fde68a;">holder flywheel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-row" style="border-bottom:none; padding-bottom:0;">
+        <div class="phase-dot-col">
+          <div class="phase-dot" style="background:#fff1f2; color:#e11d48; border-color:#fecdd3;">5</div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-name" style="color:#e11d48;">Phase 5</div>
+          <div class="phase-title">GitScore: On-chain Reputation</div>
+          <div class="phase-desc">Every bounty payout creates an immutable on-chain record. GitScore NFTs accumulate. Usable as collateral across lending protocols and DAOs.</div>
+          <div class="pills">
+            <span class="pill" style="background:#fff1f2; color:#e11d48; border-color:#fecdd3;">soul-bound NFT</span>
+            <span class="pill" style="background:#fff1f2; color:#e11d48; border-color:#fecdd3;">on-chain proof</span>
+            <span class="pill" style="background:#fff1f2; color:#e11d48; border-color:#fecdd3;">DeFi collateral</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  gitbank.io/blog/recap1 &nbsp;&nbsp;·&nbsp;&nbsp; gitbank.io/docs/roadmap
+</div>
+
+</body>
+</html>
